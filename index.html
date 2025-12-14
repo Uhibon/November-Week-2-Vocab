@@ -3,57 +3,170 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>The Boo-riculum – November Week 2</title>
-<meta name="theme-color" content="#ffffff">
+<title>The Boo-riculum – December Week 2</title>
+<meta name="theme-color" content="#b91c1c">
 <link rel="icon" type="image/png" href="booha-ghost.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
 <style>
 :root{--radius:28px;}
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{
   height:100%;
   font-family:system-ui,Segoe UI,Roboto,Inter,sans-serif;
-  background:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#111;
+  /* cozy dark winter background */
+  background:radial-gradient(circle at top,#1f2937 0,#020617 55%,#000 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  color:#f9fafb;
+  padding-bottom:70px; /* pushes buttons up */
 }
-header{text-align:center;margin-bottom:20px;}
-header h1{font-family:'Cinzel',serif;font-size:clamp(26px,4.5vw,50px);margin-bottom:10px;font-weight:900;}
-header h2{font-size:clamp(22px,3.5vw,36px);margin-bottom:6px;font-weight:800;}
-header h3{font-size:clamp(18px,3vw,30px);font-weight:600;color:#444;}
 
-.card-outer{width:min(92vw,900px);aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;}
+/* ---------- HEADER ---------- */
+header{
+  text-align:center;
+  margin-top:30px;
+  margin-bottom:20px;
+}
+header h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(26px,4.5vw,50px);
+  margin-bottom:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#fee2e2; /* soft pink */
+  text-shadow:0 0 10px rgba(248,250,252,.7);
+}
+header h2{
+  font-size:clamp(22px,3.5vw,36px);
+  margin-bottom:6px;
+  font-weight:800;
+  color:#fde68a; /* warm gold */
+  text-shadow:0 0 8px rgba(234,179,8,.6);
+}
+header h3{
+  font-size:clamp(18px,3vw,30px);
+  font-weight:600;
+  color:#bfdbfe; /* icy blue */
+}
+
+/* ---------- CARD ---------- */
+.card-outer{
+  width:min(92vw,900px);
+  aspect-ratio:3/2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 .card{
-  width:100%;height:100%;border-radius:var(--radius);
-  border:3px solid rgba(0,0,0,.15);
-  box-shadow:0 10px 30px rgba(0,0,0,.1);
+  width:100%;
+  height:100%;
+  border-radius:var(--radius);
+  border:3px solid rgba(248,250,252,.3);
+  box-shadow:0 18px 40px rgba(15,23,42,.85);
   overflow:hidden;
-  background:#f0f0f0;
-  display:flex;align-items:center;justify-content:center;
+  background:#fefce8; /* light by default, overwritten by JS colors */
+  display:flex;
+  align-items:center;
+  justify-content:center;
   position:relative;
+  color:#111; /* text inside card stays dark */
 }
 .face{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  border-radius:var(--radius);transition:opacity .4s ease,transform .4s ease;
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:var(--radius);
+  transition:opacity .4s ease,transform .4s ease;
+  padding:1.2rem;
 }
 .face.hidden{opacity:0;transform:scale(0.98);}
 .face.visible{opacity:1;transform:scale(1);}
-.term h2{margin:0;font-size:clamp(40px,8vw,90px);font-weight:900;line-height:1.1;}
-.term p{margin-top:.7rem;font-size:clamp(26px,4vw,42px);font-weight:700;}
-.term small{margin-top:.3rem;font-size:clamp(20px,3vw,30px);font-weight:600;color:#333;}
-
-.actions{display:flex;gap:20px;justify-content:center;margin-top:30px;flex-wrap:wrap;}
-button.btn{
-  padding:1rem 1.3rem;border-radius:16px;border:none;background:#f3f3f3;
-  box-shadow:0 6px 15px rgba(0,0,0,.1);font-weight:800;cursor:pointer;font-size:1.1rem;
+.term h2{
+  margin:0;
+  font-size:clamp(40px,8vw,90px);
+  font-weight:900;
+  line-height:1.1;
 }
-.modes{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;}
-.modes button{padding:.6rem 1rem;border:none;border-radius:10px;cursor:pointer;font-weight:700;background:#eee;}
-.modes button.active{background:#111;color:#fff;}
+.term p{
+  margin-top:.7rem;
+  font-size:clamp(26px,4vw,42px);
+  font-weight:700;
+}
+.term small{
+  margin-top:.3rem;
+  font-size:clamp(20px,3vw,30px);
+  font-weight:600;
+  color:#333;
+}
+
+/* ---------- MODE BUTTONS ---------- */
+.modes{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:20px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.modes button{
+  padding:.6rem 1rem;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:700;
+  background:rgba(15,23,42,.8);
+  color:#e5e7eb;
+  box-shadow:0 6px 16px rgba(15,23,42,.7);
+  border:1px solid rgba(248,250,252,.2);
+}
+.modes button.active{
+  background:linear-gradient(135deg,#ef4444,#22c55e);
+  color:#fff;
+  box-shadow:0 0 16px rgba(248,250,252,.8);
+}
+
+/* ---------- ACTION BUTTONS ---------- */
+.actions{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:25px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+button.btn{
+  padding:1rem 1.3rem;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,#fecaca,#bbf7d0);
+  box-shadow:0 10px 25px rgba(15,23,42,.7);
+  font-weight:800;
+  cursor:pointer;
+  font-size:1.05rem;
+  color:#111827;
+  letter-spacing:.03em;
+}
+button.btn:active{
+  transform:translateY(2px);
+  box-shadow:0 5px 16px rgba(15,23,42,.8);
+}
+
+/* ---------- FOOTER ---------- */
 footer{
-  position:fixed;bottom:18px;left:0;width:100%;
-  text-align:center;color:#444;font-family:'Cinzel',serif;
-  font-size:clamp(14px,2vw,18px);letter-spacing:1px;opacity:.9;
+  position:fixed;
+  bottom:18px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#e5e7eb;
+  font-family:'Cinzel',serif;
+  font-size:clamp(14px,2vw,18px);
+  letter-spacing:1px;
+  opacity:.9;
 }
 </style>
 </head>
@@ -61,8 +174,8 @@ footer{
 
 <header>
   <h1>The Boo-riculum</h1>
-  <h2>November Week 2</h2>
-  <h3>11月第2週</h3>
+  <h2>December Week 2</h2>
+  <h3>12月第2週</h3>
 </header>
 
 <div class="modes">
@@ -77,7 +190,10 @@ footer{
       <div class="term"><h2 id="frontTitle"></h2></div>
     </div>
     <div class="face hidden" id="backFace">
-      <div class="term"><h2 id="backTitle"></h2><p id="backKana"></p></div>
+      <div class="term">
+        <h2 id="backTitle"></h2>
+        <p id="backKana"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -91,47 +207,141 @@ footer{
 <footer>Bryan's English School</footer>
 
 <script>
-const COLORS=["#ffd166","#a6f7b2","#7dd3fc","#cdb4db","#fbc4ab","#b9fbc0","#fde68a","#f8c8dc","#a5f3fc","#fcd5ce"];
+/* Soft, light Christmas colors for the card backgrounds */
+const COLORS=[
+  "#ffe5ec", // frosty pink
+  "#fef3c7", // warm gold
+  "#dcfce7", // mint green
+  "#e0f2fe", // icy blue
+  "#fde68a", // soft yellow
+  "#f9a8d4", // candy pink
+  "#bbf7d0", // light green
+  "#fecaca", // light red
+  "#fef9c3", // cream
+  "#bae6fd"  // pale blue
+];
 
+/* -------------------- DECEMBER WEEK 2 VOCAB (10) -------------------- */
+/* new Christmas-theme set */
 const CARDS=[
-  {en:"sofa",jp:"ソファ",kana:"そふぁ"},
-  {en:"bed",jp:"ベッド",kana:"べっど"},
-  {en:"table",jp:"テーブル",kana:"てーぶる"},
-  {en:"chair",jp:"椅子",kana:"いす"},
-  {en:"desk",jp:"机",kana:"つくえ"},
-  {en:"shelf",jp:"本棚",kana:"ほんだな"},
-  {en:"wardrobe",jp:"タンス",kana:"たんす"},
-  {en:"fridge",jp:"冷蔵庫",kana:"れいぞうこ"},
-  {en:"microwave",jp:"電子レンジ",kana:"でんしれんじ"},
-  {en:"oven",jp:"オーブン",kana:"おーぶん"},
-  {en:"washing machine",jp:"洗濯機",kana:"せんたくき"},
-  {en:"TV",jp:"テレビ",kana:"てれび"},
+  {en:"Santa",        jp:"サンタ",           kana:"さんた"},
+  {en:"reindeer",     jp:"トナカイ",         kana:"となかい"},
+  {en:"elf",          jp:"ようせい",         kana:"ようせい"},
+  {en:"stocking",     jp:"くつした",         kana:"くつした"},
+  {en:"ornament",     jp:"かざり",           kana:"かざり"},
+  {en:"wreath",       jp:"リース",           kana:"りーす"},
+  {en:"gingerbread",  jp:"ジンジャーブレッド", kana:"じんじゃーぶれっど"},
+  {en:"candle",       jp:"ろうそく",         kana:"ろうそく"},
+  {en:"sleigh",       jp:"そり",             kana:"そり"},
+  {en:"jingle",       jp:"ジングル",         kana:"じんぐる"}
 ];
 
+/* -------------------- DECEMBER WEEK 2 SENTENCES (10) -------------------- */
 const SENTENCES=[
-  {en:"The cat is on the sofa.",jp:"そのねこはソファの上にいます。",kana:"そのねこはそふぁのうえにいます。"},
-  {en:"The pillow is on the bed.",jp:"そのまくらはベッドの上にあります。",kana:"そのまくらはべっどのうえにあります。"},
-  {en:"The book is under the table.",jp:"その本はテーブルの下にあります。",kana:"そのほんはてーぶるのしたにあります。"},
-  {en:"The bag is under the chair.",jp:"そのかばんはいすの下にあります。",kana:"そのかばんはいすのしたにあります。"},
-  {en:"The lamp is on the desk.",jp:"そのランプはつくえの上にあります。",kana:"そのらんぷはつくえのうえにあります。"},
-  {en:"The milk is in the fridge.",jp:"その牛乳は冷蔵庫の中にあります。",kana:"そのぎゅうにゅうはれいぞうこのなかにあります。"},
-  {en:"The cup is in the microwave.",jp:"そのコップは電子レンジの中にあります。",kana:"そのこっぷはでんしれんじのなかにあります。"},
-  {en:"The pizza is in the oven.",jp:"そのピザはオーブンの中にあります。",kana:"そのぴざはおーぶんのなかにあります。"},
-  {en:"The laundry is in the washing machine.",jp:"その洗濯物は洗濯機の中にあります。",kana:"そのせんたくものはせんたくきのなかにあります。"},
-  {en:"The TV is in front of the sofa.",jp:"そのテレビはソファの前にあります。",kana:"そのてれびはそふぁのまえにあります。"},
+  {
+    en:"Santa comes at night with a big smile.",
+    jp:"サンタはよるににこにこしながらきます。",
+    kana:"さんた は よる に にこにこ しながら きます"
+  },
+  {
+    en:"A reindeer runs fast in the cold sky.",
+    jp:"トナカイはさむいそらをはやくはしります。",
+    kana:"となかい は さむい そら を はやく はしります"
+  },
+  {
+    en:"An elf helps make toys in Santa’s workshop.",
+    jp:"ようせいはサンタのこうぼうでおもちゃをつくるのをてつだいます。",
+    kana:"ようせい は さんた の こうぼう で おもちゃ を つくる のを てつだいます"
+  },
+  {
+    en:"I hang a stocking near the window.",
+    jp:"わたしはまどのちかくにくつしたをかけます。",
+    kana:"わたし は まど の ちかく に くつした を かけます"
+  },
+  {
+    en:"We put a shiny ornament on the tree.",
+    jp:"わたしたちはツリーにきらきらのかざりをつけます。",
+    kana:"わたしたち は つりー に きらきら の かざり を つけます"
+  },
+  {
+    en:"A wreath looks nice on the door.",
+    jp:"ドアのリースはすてきです。",
+    kana:"どあ の りーす は すてき です"
+  },
+  {
+    en:"Gingerbread smells sweet and warm.",
+    jp:"ジンジャーブレッドはあまくてあたたかいにおいがします。",
+    kana:"じんじゃーぶれっど は あまくて あたたかい におい が します"
+  },
+  {
+    en:"I light a candle and watch it glow.",
+    jp:"ろうそくにひをつけて、ひかりをみます。",
+    kana:"ろうそく に ひ を つけて ひかり を みます"
+  },
+  {
+    en:"The sleigh goes whoosh over the snow.",
+    jp:"そりはゆきのうえをびゅーんとすすみます。",
+    kana:"そり は ゆき の うえ を びゅーん と すすみます"
+  },
+  {
+    en:"We hear jingle bells and clap our hands.",
+    jp:"ジングルベルがきこえて、てをたたきます。",
+    kana:"じんぐるべる が きこえて て を たたきます"
+  }
 ];
 
+/* -------------------- DECEMBER QUESTIONS (10, CUTE XMAS THEME) -------------------- */
 const QUESTIONS=[
-  {en:"Where is the cat?",jp:"そのねこはどこにいますか？",kana:"そのねこはどこにいますか？"},
-  {en:"Where is the pillow?",jp:"そのまくらはどこにありますか？",kana:"そのまくらはどこにありますか？"},
-  {en:"Where is the book?",jp:"その本はどこにありますか？",kana:"そのほんはどこにありますか？"},
-  {en:"Where is the bag?",jp:"そのかばんはどこにありますか？",kana:"そのかばんはどこにありますか？"},
-  {en:"Where is the lamp?",jp:"そのランプはどこにありますか？",kana:"そのらんぷはどこにありますか？"},
-  {en:"Where is the milk?",jp:"その牛乳はどこにありますか？",kana:"そのぎゅうにゅうはどこにありますか？"},
-  {en:"Where is the cup?",jp:"そのコップはどこにありますか？",kana:"そのこっぷはどこにありますか？"},
-  {en:"Where is the pizza?",jp:"そのピザはどこにありますか？",kana:"そのぴざはどこにありますか？"},
-  {en:"Where is the laundry?",jp:"その洗濯物はどこにありますか？",kana:"そのせんたくものはどこにありますか？"},
-  {en:"Where is the TV?",jp:"そのテレビはどこにありますか？",kana:"そのてれびはどこにありますか？"},
+  {
+    en:"If you were an elf for one day, what toy would you make?",
+    jp:"1日だけようせいになったら、どんなおもちゃをつくりますか？",
+    kana:"いちにち だけ ようせい に なったら どんな おもちゃ を つくります か"
+  },
+  {
+    en:"What snack would you leave for Santa?",
+    jp:"サンタにどんなおやつをおいておきますか？",
+    kana:"さんた に どんな おやつ を おいて おきます か"
+  },
+  {
+    en:"What color ornament is the cutest?",
+    jp:"いちばんかわいいかざりは何色ですか？",
+    kana:"いちばん かわいい かざり は なにいろ です か"
+  },
+  {
+    en:"Do you like jingle bell songs? Which one?",
+    jp:"ジングルベルのうたはすきですか？どれがすきですか？",
+    kana:"じんぐるべる の うた は すき です か どれ が すき です か"
+  },
+  {
+    en:"What would your reindeer’s name be?",
+    jp:"あなたのトナカイのなまえは何ですか？",
+    kana:"あなた の となかい の なまえ は なん です か"
+  },
+  {
+    en:"Would you ride in a sleigh? Where would you go?",
+    jp:"そりにのりたいですか？どこにいきたいですか？",
+    kana:"そり に のりたい です か どこ に いきたい です か"
+  },
+  {
+    en:"What do you want in your stocking?",
+    jp:"くつしたに何がはいってほしいですか？",
+    kana:"くつした に なに が はいって ほしい です か"
+  },
+  {
+    en:"What is your favorite winter smell (candle, food, or air)?",
+    jp:"いちばんすきなふゆのにおいは何ですか？（ろうそく・たべもの・そと）",
+    kana:"いちばん すき な ふゆ の におい は なん です か ろうそく たべもの そと"
+  },
+  {
+    en:"If Santa visited your town, where should he take a photo?",
+    jp:"サンタがあなたのまちにきたら、どこでしゃしんをとるべきですか？",
+    kana:"さんた が あなた の まち に きたら どこ で しゃしん を とる べき です か"
+  },
+  {
+    en:"What is one kind thing you can do this week?",
+    jp:"こんしゅうできるやさしいことは何ですか？",
+    kana:"こんしゅう できる やさしい こと は なん です か"
+  }
 ];
 
 let data=CARDS,i=0,showBack=false;
@@ -157,21 +367,36 @@ function show(){
   }
 }
 
-document.getElementById('flipBtn').onclick=()=>{showBack=!showBack;show();};
-document.getElementById('nextBtn').onclick=()=>{i=(i+1)%data.length;showBack=false;show();};
-document.getElementById('prevBtn').onclick=()=>{i=(i-1+data.length)%data.length;showBack=false;show();};
+document.getElementById('flipBtn').onclick=()=>{
+  showBack=!showBack;
+  show();
+};
+document.getElementById('nextBtn').onclick=()=>{
+  i=(i+1)%data.length;
+  showBack=false;
+  show();
+};
+document.getElementById('prevBtn').onclick=()=>{
+  i=(i-1+data.length)%data.length;
+  showBack=false;
+  show();
+};
 
 document.getElementById('modeVocab').onclick=()=>{setMode(CARDS,'modeVocab');};
 document.getElementById('modeSent').onclick=()=>{setMode(SENTENCES,'modeSent');};
 document.getElementById('modeQues').onclick=()=>{setMode(QUESTIONS,'modeQues');};
 
 function setMode(arr,btnId){
-  data=arr;i=0;showBack=false;show();
+  data=arr;
+  i=0;
+  showBack=false;
+  show();
   document.querySelectorAll('.modes button').forEach(b=>b.classList.remove('active'));
   document.getElementById(btnId).classList.add('active');
 }
 
 show();
 </script>
+
 </body>
 </html>
